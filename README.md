@@ -1,4 +1,4 @@
-Build: mvm clean package
+Build: mvn clean package
 # Mentőrúd
 
 Egy mentőrúd plugin! 1.21 - 26.3
