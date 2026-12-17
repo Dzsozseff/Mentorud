@@ -19,7 +19,7 @@ Testreszabható mentőrúd plugin Paper szerverekhez (`1.21.8` alapokon, Maven +
 - `mentorud.give` --> Mentőrúd adása más játékosoknak a `/mento give` paranccsal.
 - `mentorud.reload` --> A `config.yml` újratöltése.
 
-## `config.yml` beállítások
+## config.yml beállítások
 - `saverod_item` --> A Mentőrúd alapanyagát (`Material`) állítja be.
 - `item.name` --> A Mentőrúd alapértelmezett nevét állítja be.
 - `item.lore` --> A Mentőrúd alapértelmezett lore-ját állítja be.
