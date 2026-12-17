@@ -7,8 +7,14 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -16,25 +22,131 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.StringUtil;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
-public class Main extends JavaPlugin implements TabCompleter {
+public class Main extends JavaPlugin implements TabCompleter, Listener {
 
     private NamespacedKey saveRodKey;
+    private File pendingGiftsFile;
+    private FileConfiguration pendingGiftsConfig;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
         this.saveRodKey = new NamespacedKey(this, "mentorud_item");
+        initPendingGiftsFile();
 
         if (getCommand("mento") != null) {
             getCommand("mento").setTabCompleter(this);
         }
         getServer().getPluginManager().registerEvents(new PlayerDeath(this), this);
+        getServer().getPluginManager().registerEvents(this, this);
         getServer().getConsoleSender().sendMessage(translateColor("&a[Mentőrúd] Betöltve!"));
+    }
+
+    private void initPendingGiftsFile() {
+        if (!getDataFolder().exists()) {
+            getDataFolder().mkdirs();
+        }
+        this.pendingGiftsFile = new File(getDataFolder(), "pending-gifts.yml");
+        if (!pendingGiftsFile.exists()) {
+            try {
+                pendingGiftsFile.createNewFile();
+            } catch (IOException e) {
+                getLogger().warning("Nem sikerült létrehozni a pending-gifts.yml fájlt.");
+            }
+        }
+        this.pendingGiftsConfig = YamlConfiguration.loadConfiguration(pendingGiftsFile);
+    }
+
+    private void savePendingGiftsFile() {
+        try {
+            pendingGiftsConfig.save(pendingGiftsFile);
+        } catch (IOException e) {
+            getLogger().warning("Nem sikerült menteni a pending-gifts.yml fájlt.");
+        }
+    }
+
+    private String normalizeName(String playerName) {
+        return playerName == null ? "" : playerName.toLowerCase(Locale.ROOT);
+    }
+
+    private void queueOfflineGift(String targetName, int amount, String customName, String customLore) {
+        String normalizedKey = normalizeName(targetName);
+        if (normalizedKey.isEmpty()) {
+            return;
+        }
+
+        String basePath = "gifts." + normalizedKey;
+        ConfigurationSection section = pendingGiftsConfig.getConfigurationSection(basePath);
+        List<GiftEntry> entries = new ArrayList<>();
+
+        if (section != null) {
+            for (String key : section.getKeys(false)) {
+                ConfigurationSection itemSec = section.getConfigurationSection(key);
+                if (itemSec != null) {
+                    entries.add(new GiftEntry(
+                            itemSec.getInt("amount", 1),
+                            itemSec.getString("name"),
+                            itemSec.getString("lore")
+                    ));
+                }
+            }
+        }
+
+        entries.add(new GiftEntry(amount, customName, customLore));
+        pendingGiftsConfig.set(basePath, null);
+
+        for (int i = 0; i < entries.size(); i++) {
+            GiftEntry entry = entries.get(i);
+            String entryPath = basePath + "." + i;
+            pendingGiftsConfig.set(entryPath + ".amount", entry.amount);
+            pendingGiftsConfig.set(entryPath + ".name", entry.name);
+            pendingGiftsConfig.set(entryPath + ".lore", entry.lore);
+        }
+
+        savePendingGiftsFile();
+    }
+
+    private void deliverPendingGifts(Player player) {
+        String normalizedKey = normalizeName(player.getName());
+        String basePath = "gifts." + normalizedKey;
+        ConfigurationSection section = pendingGiftsConfig.getConfigurationSection(basePath);
+        if (section == null) {
+            return;
+        }
+
+        int totalAmount = 0;
+        for (String key : section.getKeys(false)) {
+            ConfigurationSection itemSec = section.getConfigurationSection(key);
+            if (itemSec == null) {
+                continue;
+            }
+            int amount = Math.max(1, itemSec.getInt("amount", 1));
+            String name = itemSec.getString("name");
+            String lore = itemSec.getString("lore");
+
+            giveSaveRods(player, amount, name, lore);
+            totalAmount += amount;
+        }
+
+        pendingGiftsConfig.set(basePath, null);
+        savePendingGiftsFile();
+
+        if (totalAmount > 0) {
+            player.sendMessage(formatAmountMessage(getMessage("received", "&aKaptál {amount} mentorudat"), totalAmount));
+        }
+    }
+
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        deliverPendingGifts(event.getPlayer());
     }
 
     public NamespacedKey getSaveRodKey() {
@@ -160,12 +272,6 @@ public class Main extends JavaPlugin implements TabCompleter {
                 return true;
             }
 
-            Player target = Bukkit.getPlayerExact(args[1]);
-            if (target == null) {
-                sender.sendMessage(translateColor(getConfig().getString("messages.prefix", "") + "&cA megadott játékos nem érhető el!"));
-                return true;
-            }
-
             int amount = 1;
             int nextIndex = 2;
 
@@ -181,11 +287,18 @@ public class Main extends JavaPlugin implements TabCompleter {
             String name = args.length > nextIndex ? args[nextIndex] : null;
             String lore = args.length > nextIndex + 1 ? String.join(" ", Arrays.copyOfRange(args, nextIndex + 1, args.length)) : null;
 
-            giveSaveRods(target, amount, name, lore);
-            target.sendMessage(formatAmountMessage(getMessage("received", "&aKaptál {amount} mentorudat"), amount));
-            if (!sender.equals(target)) {
-                sender.sendMessage(translateColor(getConfig().getString("messages.prefix", "") + "&aAdtál &e" + amount + " db &aMentőrudat &e" + target.getName() + " &ajátékosnak!"));
+            Player onlineTarget = Bukkit.getPlayerExact(args[1]);
+            if (onlineTarget != null) {
+                giveSaveRods(onlineTarget, amount, name, lore);
+                onlineTarget.sendMessage(formatAmountMessage(getMessage("received", "&aKaptál {amount} mentorudat"), amount));
+                if (!sender.equals(onlineTarget)) {
+                    sender.sendMessage(translateColor(getConfig().getString("messages.prefix", "") + "&aAdtál &e" + amount + " db &aMentőrudat &e" + onlineTarget.getName() + " &ajátékosnak!"));
+                }
+                return true;
             }
+
+            queueOfflineGift(args[1], amount, name, lore);
+            sender.sendMessage(translateColor(getConfig().getString("messages.prefix", "") + "&aA játékos nem volt online, ezért &e" + amount + " db &aMentőrúd elmentve &e" + args[1] + " &aszámára a következő belépésig!"));
             return true;
         }
 
@@ -261,5 +374,8 @@ public class Main extends JavaPlugin implements TabCompleter {
         }
 
         return Collections.emptyList();
+    }
+
+    private record GiftEntry(int amount, String name, String lore) {
     }
 }
