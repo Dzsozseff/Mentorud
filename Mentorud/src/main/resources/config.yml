@@ -1,5 +1,40 @@
+# Mentőrúd megjelenése
 saverod_item: BLAZE_ROD
 item:
-  name: "&5Mentőrúd"
-  lore: "&eHa van ilyen tárgy a táskádba, halálkor nem veszíted el a tárgyaidat."
-savemessage: "&eMeghaltál, de volt Mentőrudad, így megmaradtak a tárgyaid!"
+  name: "&6&lMentőrúd"
+  lore: "&7Megment a tárgyaid és az XP-d\n&7elvesztésétől halálkor."
+  glow: true
+  custom_model_data: 0 # 0 = nincs beállítva (resource packhez használható)
+
+# Működési beállítások
+settings:
+  consume_on_death: true   # Elhasználódjon-e 1 db Mentőrúd halálkor
+  keep_inventory: true     # Megtartsa-e a tárgyakat
+  keep_xp: true            # Megtartsa-e a szintet és az XP-t
+  max_give_amount: 64      # Maximum mennyiség parancsonként / csomagonként
+
+# Effektek mentéskor
+effects:
+  sound:
+    enabled: true
+    type: ITEM_TOTEM_USE   # Bármilyen valid Bukkit Sound név
+    volume: 1.0
+    pitch: 1.0
+  particles:
+    enabled: true
+    type: TOTEM_OF_UNDYING # Bármilyen valid Bukkit Particle név
+    amount: 35
+
+# Üzenetek (színkódok: &a, &c, stb.)
+messages:
+  prefix: "&8[&6Mentőrúd&8] "
+  savemessage: "&aA Mentőrúd megmentette a tárgyaidat!"
+  actionbar: "&a&lMENTŐRÚD AKTIVÁLVA!"
+  title:
+    enabled: true
+    header: "&6&lMEGMENTVE!"
+    subtitle: "&7A Mentőrúd megőrizte a felszerelésed."
+  received: "&aKaptál {amount} mentőrudat!"
+  reload: "&aA config.yml sikeresen újratöltve!"
+  no_permission: "&cNincs jogosultságod ehhez a parancshoz!"
+  player_only: "&cEzt a parancsot csak játékos tudja használni."
