@@ -15,7 +15,7 @@ Egy testreszabható mentőrúd plugin Paper szerverekhez (`1.21.8` elsődlegesen
 - `mentorud.getrod` --> Mentőrúd lekérése és egyedi név/lore beállítása.
 - `mentorud.reload` --> A `config.yml` újratöltése.
 
-## `config.yml` beállítások
+## config.yml beállítások
 - `saverod_item` --> A Mentőrúd alapanyagát (Material) állítja be.
 - `item.name` --> A Mentőrúd alapértelmezett nevét állítja be.
 - `item.lore` --> A Mentőrúd alapértelmezett lore-ját állítja be.
