@@ -1,0 +1,13 @@
+name: Mentorud
+version: 1.5
+main: hu.joci12_.mentorud.Main
+api-version: '1.20'
+commands:
+  mento:
+    description: Mentorud letrehozasa.
+    usage: /mento [nev] [lore]
+    permission: mentorud.getrod
+permissions:
+  mentorud.getrod:
+    description: Lehetoseg a /mento parancs hasznalatara.
+    default: op

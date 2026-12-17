@@ -1,0 +1,5 @@
+saverod_item: BLAZE_ROD
+item:
+  name: "&5Mentőrúd"
+  lore: "&eHa van ilyen tárgy a táskádba, halálkor nem veszíted el a tárgyaidat."
+savemessage: "&eMeghaltál, de volt Mentőrudad, így megmaradtak a tárgyaid!"
