@@ -8,4 +8,7 @@ Egy mentőrúd plugin! 1.21 - 26.3
 - `/mento <egyedi_név> <egyedi_lore>` --> Be tudsz állítani a Mentőrúdnak külön lore-t vagy nevet.
 
 ## config.yml-ben állítható
-- `saverod_item` --> A Mentőrúd item-et állíja be.
+- `saverod_item` --> A Mentőrúd item-et állítja be.
+- `name` --> A Mentőrúd nevét állítja be.
+- `lore` --> A Mentőrúd lore-ját állítja be.
+- `savemessage` --> A halálkori mentési üzenetet állítja be.
