@@ -1,32 +1,41 @@
 # Mentőrúd
 
-Egy testreszabható mentőrúd plugin Paper szerverekhez (`1.21.8` elsődlegesen tesztelve, Maven + Java 25 alapokon).
+Testreszabható mentőrúd plugin Paper szerverekhez (`1.21.8` alapokon, Maven + Java 25 támogatással). Megvédi a játékos tárgyait és XP-jét halálkor, az értesítéseket és effekteket pedig újraéledés után jeleníti meg.
 
 ## Telepítés és fordítás
-- Fordítás Maven-nel: `mvn clean package`
-- Másold a `target/` mappából elkészült `.jar` fájlt a szerver `plugins/` mappájába, majd indítsd újra a szervert.
+- Fordítás Maven-nel: `mvn clean package` --> Létrehozza a `.jar` fájlt a `target/` mappában.
+- Másold a `.jar` fájlt a szerver `plugins/` mappájába, majd indítsd újra a szervert.
 
 ## Parancsok
-- `/mento` --> Mentőrudat ad.
-- `/mento reload` --> Újratölti a `config.yml` fájlt.
+- `/mento` --> Saját magadnak ad 1 Mentőrudat.
+- `/mento number <szám>` --> Saját magadnak ad megadott mennyiségű Mentőrudat (a `settings.max_give_amount` limiten belül).
+- `/mento give <játékosnév>` --> Megadott játékosnak ad 1 Mentőrudat.
+- `/mento give <játékosnév> number <szám>` --> Megadott játékosnak ad megadott mennyiségű Mentőrudat.
 - `/mento <egyedi_név> <egyedi_lore>` --> Egyedi nevet és lore-t ad a kiadott Mentőrúdnak.
+- `/mento reload` --> Újratölti a `config.yml` fájlt.
 
 ## Jogosultságok
-- `mentorud.getrod` --> Mentőrúd lekérése és egyedi név/lore beállítása.
+- `mentorud.getrod` --> Mentőrúd lekérése saját részre, egyedi név/lore beállítása és `number` használata.
+- `mentorud.give` --> Mentőrúd adása más játékosoknak a `/mento give` paranccsal.
 - `mentorud.reload` --> A `config.yml` újratöltése.
 
-## config.yml beállítások
-- `saverod_item` --> A Mentőrúd alapanyagát (Material) állítja be.
+## `config.yml` beállítások
+- `saverod_item` --> A Mentőrúd alapanyagát (`Material`) állítja be.
 - `item.name` --> A Mentőrúd alapértelmezett nevét állítja be.
 - `item.lore` --> A Mentőrúd alapértelmezett lore-ját állítja be.
-- `item.glow` --> Be- vagy kikapcsolja a varázslatos csillogás (glow) effektet.
+- `item.glow` --> Be- vagy kikapcsolja a csillogás (glow) effektet.
 - `item.custom_model_data` --> Beállítja a `CustomModelData` értéket resource packekhez.
 - `settings.consume_on_death` --> Megadja, hogy elhasználódjon-e 1 Mentőrúd halálkor.
 - `settings.keep_inventory` --> Megtartja-e a játékos tárgyait halálkor.
 - `settings.keep_xp` --> Megtartja-e a játékos szintjét és XP-jét halálkor.
-- `effects.sound` --> A mentéskor lejátszott hangot, hangerőt és hangmagasságot állítja be.
-- `effects.particles` --> A mentéskor megjelenő részecskét és mennyiséget állítja be.
+- `settings.max_give_amount` --> Beállítja a parancssal kiadható maximális mennyiséget / csomagméretet.
+- `effects.sound` --> Az újraéledés után lejátszott hangot, hangerőt és hangmagasságot állítja be.
+- `effects.particles` --> Az újraéledés után megjelenő részecskét és mennyiséget állítja be.
 - `messages.prefix` --> A plugin üzeneteinek előtagját állítja be.
-- `messages.savemessage` --> A halálkori mentési chatüzenetet állítja be.
-- `messages.actionbar` --> A mentéskor megjelenő actionbar üzenetet állítja be.
-- `messages.title` --> A mentéskor megjelenő title és subtitle üzeneteket állítja be.
+- `messages.savemessage` --> Az újraéledés után elküldött halálkori mentési chatüzenetet állítja be.
+- `messages.actionbar` --> Az újraéledés után megjelenő actionbar üzenetet állítja be.
+- `messages.title` --> Az újraéledés után megjelenő title és subtitle üzeneteket állítja be.
+- `messages.received` --> A Mentőrúd átvételekor megjelenő üzenetet állítja be.
+- `messages.reload` --> Sikeres újratöltéskor megjelenő üzenetet állítja be.
+- `messages.no_permission` --> Jogosultság hiányakor megjelenő üzenetet állítja be.
+- `messages.player_only` --> Csak játékos által használható parancsnál megjelenő üzenetet állítja be.
