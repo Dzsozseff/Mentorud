@@ -35,7 +35,7 @@ Testreszabható mentőrúd plugin Paper szerverekhez (`1.21.8` alapokon, Maven +
 - `messages.savemessage` --> Az újraéledés után elküldött mentési chatüzenetet állítja be.
 - `messages.actionbar` --> Az újraéledés után megjelenő actionbar üzenetet állítja be.
 - `messages.title` --> Az újraéledés után megjelenő title és subtitle üzeneteket állítja be.
-- `messages.received` --> A Mentőrúd átvételekor megjelenő üzenetet állítja be (`{amount}` placeholder-rel).
+- `messages.received` --> A Mentőrúd átvételekor megjelenő üzenetet állítja be (`{amount}` helyőrzővel).
 - `messages.reload` --> Sikeres újratöltéskor megjelenő üzenetet állítja be.
 - `messages.no_permission` --> Jogosultság hiányakor megjelenő üzenetet állítja be.
 - `messages.player_only` --> Csak játékos által használható parancsnál megjelenő üzenetet állítja be.
