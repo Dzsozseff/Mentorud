@@ -1,6 +1,6 @@
 # Mentőrúd
 
-Testreszabható mentőrúd plugin Paper szerverekhez (`1.21.8` alapokon, Maven + Java 25 támogatással). Megvédi a játékos tárgyait és XP-jét halálkor, az értesítéseket és effekteket pedig újraéledés után jeleníti meg.
+Testreszabható mentőrúd plugin Paper szerverekhez (`1.21.8` alapokon, Maven + Java 25 támogatással). Megvédi a játékos tárgyait és XP-jét halálkor, az üzeneteket, hangokat és részecskéket pedig újraéledés után jeleníti meg.
 
 ## Telepítés és fordítás
 - Fordítás Maven-nel: `mvn clean package` --> Létrehozza a `.jar` fájlt a `target/` mappában.
@@ -8,14 +8,14 @@ Testreszabható mentőrúd plugin Paper szerverekhez (`1.21.8` alapokon, Maven +
 
 ## Parancsok
 - `/mento` --> Saját magadnak ad 1 Mentőrudat.
-- `/mento number <szám>` --> Saját magadnak ad megadott mennyiségű Mentőrudat (a `settings.max_give_amount` limiten belül).
+- `/mento number <szám>` --> Saját magadnak ad megadott mennyiségű Mentőrudat.
 - `/mento give <játékosnév>` --> Megadott játékosnak ad 1 Mentőrudat.
 - `/mento give <játékosnév> number <szám>` --> Megadott játékosnak ad megadott mennyiségű Mentőrudat.
 - `/mento <egyedi_név> <egyedi_lore>` --> Egyedi nevet és lore-t ad a kiadott Mentőrúdnak.
 - `/mento reload` --> Újratölti a `config.yml` fájlt.
 
 ## Jogosultságok
-- `mentorud.getrod` --> Mentőrúd lekérése saját részre, egyedi név/lore beállítása és `number` használata.
+- `mentorud.getrod` --> Mentőrúd lekérése saját részre, mennyiség (`number`) és egyedi név/lore használata.
 - `mentorud.give` --> Mentőrúd adása más játékosoknak a `/mento give` paranccsal.
 - `mentorud.reload` --> A `config.yml` újratöltése.
 
@@ -32,10 +32,10 @@ Testreszabható mentőrúd plugin Paper szerverekhez (`1.21.8` alapokon, Maven +
 - `effects.sound` --> Az újraéledés után lejátszott hangot, hangerőt és hangmagasságot állítja be.
 - `effects.particles` --> Az újraéledés után megjelenő részecskét és mennyiséget állítja be.
 - `messages.prefix` --> A plugin üzeneteinek előtagját állítja be.
-- `messages.savemessage` --> Az újraéledés után elküldött halálkori mentési chatüzenetet állítja be.
+- `messages.savemessage` --> Az újraéledés után elküldött mentési chatüzenetet állítja be.
 - `messages.actionbar` --> Az újraéledés után megjelenő actionbar üzenetet állítja be.
 - `messages.title` --> Az újraéledés után megjelenő title és subtitle üzeneteket állítja be.
-- `messages.received` --> A Mentőrúd átvételekor megjelenő üzenetet állítja be.
+- `messages.received` --> A Mentőrúd átvételekor megjelenő üzenetet állítja be (`{amount}` placeholder-rel).
 - `messages.reload` --> Sikeres újratöltéskor megjelenő üzenetet állítja be.
 - `messages.no_permission` --> Jogosultság hiányakor megjelenő üzenetet állítja be.
 - `messages.player_only` --> Csak játékos által használható parancsnál megjelenő üzenetet állítja be.
