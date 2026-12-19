@@ -1,8 +1,0 @@
-name: BrandJoin
-version: '1.0'
-main: joci12_.BrandJoinPlugin
-api-version: '1.21'
-permissions:
-  brandjoin.notify:
-    description: Látja a belépő játékosok client brandjét
-    default: op
